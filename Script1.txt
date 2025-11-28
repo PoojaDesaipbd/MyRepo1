@@ -1,0 +1,37 @@
+package playwrightt1;
+
+import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Playwright;
+
+
+public class Auto_code_gen {
+
+	public static void main(String[] args)
+	{
+		Playwright playwright =Playwright.create();//creating instacce
+		Browser br = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));//laumching browser
+		Page page = br.newPage();//opening new page
+		page.navigate("https://www.facebook.com/");//navigating url
+		
+		//auto code gen
+		//page.pause();
+		
+		
+		
+		  page.getByTestId("royal-email").click();
+	      page.getByTestId("royal-email").fill("gafshga@gmail");
+	      page.getByTestId("royal-pass").click();
+	      page.getByTestId("royal-pass").fill("173917489174");
+	      page.getByTestId("royal-login-button").click();
+		 
+	    }
+		
+		
+		 
+	      
+		
+	}
+
+
