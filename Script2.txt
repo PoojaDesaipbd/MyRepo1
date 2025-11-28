@@ -1,0 +1,26 @@
+package playwrightt1;
+
+import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Playwright;
+
+public class Builtin_locators {
+
+	public static void main(String[] args) 
+	{
+		Playwright playwright =Playwright.create();//creating instacce
+		Browser br = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));//laumching browser
+		Page page = br.newPage();//opening new page
+		page.navigate("https://www.facebook.com/");//navigating url
+		
+		
+		//using inbuit locators
+		page.getByLabel("Email address or phone number").fill("pooja@gmail.com");
+		page.getByPlaceholder("Password").fill("pooja123");
+		page.getByTestId("royal-login-button").click();
+		
+
+	}
+
+}
